@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ari Fendel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400..600&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FBF6EF;
+    --sage-deep: #3D5A4C;
+    --terracotta: #C97B5A;
+    --ink: #2B2B26;
+    --tan: #E8DCC8;
+    --sage-muted: #7A9485;
+    --night: #181613;
+    --night-text: #EFE8DC;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  img { max-width: 100%; display: block; }
+
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ================= FILM HERO (dark, cinematic) ================= */
+  .reel {
+    background: var(--night);
+    color: var(--night-text);
+    padding: 72px 0 80px;
+    position: relative;
+  }
+
+  .reel::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 14px;
+    background-image: radial-gradient(circle, var(--cream) 3px, transparent 3.2px);
+    background-size: 28px 14px;
+    background-position: 10px 7px;
+    opacity: 0.9;
+  }
+
+  .reel-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  .credit-line {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 16px;
+  }
+
+  .film-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-style: italic;
+    font-size: clamp(40px, 7vw, 68px);
+    line-height: 1;
+    color: var(--night-text);
+    margin-bottom: 6px;
+  }
+
+  .film-sub {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 16px;
+    color: var(--tan);
+    opacity: 0.85;
+    margin-bottom: 36px;
+  }
+
+  .video-frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #000;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px -20px rgba(0,0,0,0.6);
+    text-decoration: none;
+  }
+
+  .video-thumb {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease, filter 0.4s ease;
+  }
+
+  .video-frame:hover .video-thumb {
+    transform: scale(1.03);
+    filter: brightness(0.85);
+  }
+
+  .play-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.35) 100%);
+  }
+
+  .play-btn {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(239, 232, 220, 0.95);
+    color: var(--night);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    padding-left: 4px;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .video-frame:hover .play-btn {
+    transform: scale(1.08);
+    background: var(--terracotta);
+    color: var(--night-text);
+  }
+
+  .play-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--night-text);
+    background: rgba(24, 22, 19, 0.55);
+    padding: 6px 14px;
+    border-radius: 100px;
+  }
+
+  .film-caption {
+    margin-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .film-caption p {
+    font-size: 15px;
+    color: var(--tan);
+    opacity: 0.8;
+    max-width: 480px;
+  }
+
+  .film-credits {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--sage-muted);
+    text-align: right;
+    line-height: 1.8;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 600px) {
+    .film-credits { text-align: left; white-space: normal; }
+  }
+
+  /* ================= INTRO / PORTRAIT ================= */
+  .intro {
+    padding: 64px 0 16px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 44px;
+    align-items: start;
+  }
+
+  @media (max-width: 640px) {
+    .intro { grid-template-columns: 1fr; gap: 28px; }
+  }
+
+  .portrait {
+    width: 100%;
+    aspect-ratio: 4/5;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--tan);
+    position: relative;
+  }
+
+  .portrait img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+
+  .portrait-placeholder {
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--sage-deep);
+    line-height: 1.6;
+    background: repeating-linear-gradient(
+      135deg, var(--tan), var(--tan) 10px, #DDD0B7 10px, #DDD0B7 20px
+    );
+  }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(34px, 6vw, 48px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 18px;
+  }
+
+  .tagline {
+    max-width: 480px;
+    font-size: 18px;
+    color: var(--ink);
+  }
+
+  .tagline strong {
+    color: var(--sage-deep);
+    font-weight: 600;
+  }
+
+  section {
+    padding: 56px 0;
+  }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 10px;
+  }
+
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(26px, 4.5vw, 32px);
+    color: var(--ink);
+    margin-bottom: 22px;
+  }
+
+  .lede {
+    font-size: 17px;
+    max-width: 580px;
+    color: var(--ink);
+  }
+
+  hr.rule {
+    border: none;
+    border-top: 1px solid var(--tan);
+  }
+
+  /* ================= NURSING SECTION ================= */
+  .clinic {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  @media (max-width: 640px) {
+    .clinic { grid-template-columns: 1fr; }
+  }
+
+  .clinic-photo {
+    aspect-ratio: 3/4;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--tan);
+  }
+
+  .clinic-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .clinic-photo .portrait-placeholder { aspect-ratio: 3/4; }
+
+  .role-list { margin-top: 8px; }
+
+  .role {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--tan);
+  }
+
+  .role:first-child { padding-top: 0; }
+  .role:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .role-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: baseline;
+  }
+
+  .role-name {
+    font-family: 'Fraunces', serif;
+    font-size: 19px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .role-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--sage-muted);
+  }
+
+  .role-org {
+    font-size: 14.5px;
+    color: var(--sage-deep);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .role-desc {
+    margin-top: 6px;
+    font-size: 15px;
+    color: var(--ink);
+    opacity: 0.85;
+    max-width: 460px;
+  }
+
+  /* ================= BEYOND ================= */
+  .beyond {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+    align-items: center;
+  }
+
+  @media (max-width: 640px) {
+    .beyond { grid-template-columns: 1fr; }
+  }
+
+  .beyond-photo {
+    aspect-ratio: 3/4;
+    max-width: 320px;
+    justify-self: start;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--tan);
+  }
+
+  @media (max-width: 640px) {
+    .beyond-photo { max-width: 240px; justify-self: center; }
+  }
+
+  .beyond-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .beyond-photo .portrait-placeholder { aspect-ratio: 4/3; }
+
+  /* ================= CONTACT ================= */
+  .contact { padding: 56px 0 96px; }
+
+  .links {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+
+  .link-btn {
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    color: var(--cream);
+    background: var(--ink);
+    padding: 13px 24px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+
+  .link-btn:hover {
+    background: var(--terracotta);
+    transform: translateY(-2px);
+  }
+
+  .link-btn.secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+  }
+
+  .link-btn.secondary:hover {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .link-btn:focus-visible, a:focus-visible {
+    outline: 2px solid var(--terracotta);
+    outline-offset: 3px;
+  }
+
+  footer {
+    padding: 0 0 48px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--sage-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="reel">
+    <div class="reel-inner">
+      <div class="credit-line">A short film by Ari Fendel</div>
+      <div class="film-title">Sinnerman</div>
+      <div class="film-sub">Directed, acted, and edited by Ari Fendel · 2026</div>
+
+      <a class="video-frame" href="https://www.youtube.com/watch?v=YaoG6LPTA0I" target="_blank" rel="noopener" aria-label="Watch Sinnerman on YouTube">
+        <img class="video-thumb" src="https://i.ytimg.com/vi/YaoG6LPTA0I/maxresdefault.jpg" alt="Sinnerman — short film by Ari Fendel" loading="lazy">
+        <span class="play-overlay">
+          <span class="play-btn">▶</span>
+          <span class="play-label">Watch on YouTube</span>
+        </span>
+      </a>
+
+      <div class="film-caption">
+        <p>
+          Ari's love of media started running the video bulletin at Berkeley High and grew
+          into independent filmmaking — "Sinnerman" is his 2026 short, made start to finish.
+        </p>
+        <div class="film-credits">
+          Director · Actor · Editor<br>
+          2026
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <section class="intro">
+      <div class="portrait">
+        <img src="img/ari-portrait.jpg" alt="Portrait of Ari Fendel">
+      </div>
+      <div>
+        <div class="eyebrow">Berkeley, California</div>
+        <h1>Ari Fendel</h1>
+        <p class="tagline">
+          A nursing student with a <strong>background in emergency medicine</strong>,
+          and a filmmaker who directs, acts, and edits on the side. Currently training
+          to become a registered nurse in Sacramento.
+        </p>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <section class="clinic">
+      <div>
+        <div class="section-label">Becoming a nurse</div>
+        <h2>From the field to the floor</h2>
+        <p class="lede">
+          Ari is working toward a Bachelor of Science in Nursing at California State
+          University, Sacramento, with clinical rotations now underway at Level 1 trauma
+          facilities — building on years of hands-on emergency and patient care experience.
+        </p>
+
+        <div class="role-list">
+          <div class="role">
+            <div class="role-top">
+              <div class="role-name">BSN Candidate</div>
+              <div class="role-date">2026 – 2027</div>
+            </div>
+            <div class="role-org">California State University, Sacramento</div>
+          </div>
+
+          <div class="role">
+            <div class="role-top">
+              <div class="role-name">Clinical Rotation</div>
+              <div class="role-date">2026</div>
+            </div>
+            <div class="role-org">UC Davis Health · Level 1 Trauma Center</div>
+          </div>
+
+          <div class="role">
+            <div class="role-top">
+              <div class="role-name">Emergency Medical Technician</div>
+            </div>
+            <div class="role-org">LIFEwest Ambulance Services</div>
+            <div class="role-desc">Pre-hospital emergency response and patient care.</div>
+          </div>
+
+          <div class="role">
+            <div class="role-top">
+              <div class="role-name">Camp Nurse &amp; Counselor</div>
+            </div>
+            <div class="role-org">Summer Camp</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="clinic-photo">
+        <img src="img/ari-clinical.jpg" alt="Ari Fendel during a clinical training session">
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <section class="beyond">
+      <div>
+        <div class="section-label">Before all that</div>
+        <h2>An unlikely comeback</h2>
+        <p class="lede">
+          Ari played baseball as a kid, briefly joining Israel's youth national team at
+          age ten. After years away from the sport, he made a rare senior-year return to
+          play varsity baseball for the Berkeley High Yellowjackets — alongside serving as
+          Chief of Publicity, co-managing the school's video bulletin.
+        </p>
+      </div>
+      <div class="beyond-photo">
+        <img src="img/ari-baseball.jpg" alt="Young Ari Fendel in a baseball cap">
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <section class="contact">
+      <div class="section-label">Get in touch</div>
+      <h2>Find Ari online</h2>
+      <p class="lede">For clinical work, film projects, or professional inquiries.</p>
+      <div class="links">
+        <a class="link-btn" href="https://www.linkedin.com/in/ari-fendel-64771b315" target="_blank" rel="noopener">
+          LinkedIn ↗
+        </a>
+        <a class="link-btn secondary" href="https://www.imdb.com/name/nm18478897/" target="_blank" rel="noopener">
+          IMDb ↗
+        </a>
+      </div>
+    </section>
+
+    <footer>Ari Fendel — Berkeley, CA</footer>
+  </div>
+
+</body>
+</html>
